@@ -9,6 +9,8 @@
 
 std::string readFile(std::string_view path)
 {
+    // std::ios::in opens the file for reading , std::ios::binary convert the file to binary... , std::ios::ate move
+    // the pointer in the last
     std::ifstream file{path.data(), std::ios::in | std::ios::binary |
                                     std::ios::ate};
     if (!file) {
@@ -18,9 +20,12 @@ std::string readFile(std::string_view path)
     };
 
     std::string contents;
+    // file.tellg() tell where the current pointer is
     contents.resize(file.tellg());
 
+    // move the pointer to begining of file
     file.seekg(0, std::ios::beg);
+    // read the file
     file.read(contents.data(), contents.size());
 
     return contents;

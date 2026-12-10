@@ -13,6 +13,7 @@
 #include <string_view>
 #include <map>
 #include "Error.h"
+#include <iostream>
 
 class Scanner
 {
@@ -22,6 +23,9 @@ public:
 
     std::vector<Token> scanTokens()
     {
+        std::cerr << "enter: start=" << start << " current=" << current
+          << " len=" << source.size() << "\n";
+
         while (!isAtEnd())
         {
             start = current;
@@ -201,7 +205,7 @@ private:
     char peek()
     {
         if (isAtEnd()) return '\0';
-        return source[current];
+      return source[current];
     }
 
     bool match(char expected)
