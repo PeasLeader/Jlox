@@ -7,4 +7,11 @@ add_executable(Jlox main.cpp
         TokenType.h
         Token.h
         Scanner.h
-        Error.h)
+        Error.h
+        Expr.h
+        AstPrinter.h
+)
+
+
+add_executable(Tool GenerateAst.cpp
+        AstPrinterDriver.cpp)
