@@ -1,10 +1,10 @@
 #pragma once
 
-#include <any> 
+#include <any>
 #include <memory>
-#include <utility> 
+#include <utility>  // std::move
 #include <vector>
-#include "Token.h" 
+#include "Token.h"
 
 struct Binary;
 struct Grouping;
@@ -20,57 +20,57 @@ struct ExprVisitor {
 };
 
 struct Expr {
- virtual std::any accept(ExprVisitor& visitor) = 0;
+  virtual std::any accept(ExprVisitor& visitor) = 0;
 };
 
 struct Binary: Expr, public std::enable_shared_from_this<Binary> {
- Binary(std::shared_ptr<Expr> left, Token op, std::shared_ptr<Expr> right)
-  : left{std::move(left)};, op{std::move(op)}, right{std::move(right)}
- {}
+  Binary(std::shared_ptr<Expr> left, Token op, std::shared_ptr<Expr> right)
+    : left{std::move(left)}, op{std::move(op)}, right{std::move(right)}
+  {}
 
- std::any accept(ExprVisitor& visitor)override {
-  return visitor.visitBinaryExpr(shared_from_this());
- }
+  std::any accept(ExprVisitor& visitor) override {
+    return visitor.visitBinaryExpr(shared_from_this());
+  }
 
- const std::shared_ptr<Expr> left;
- const Token op;
- const std::shared_ptr<Expr> right;
+  const std::shared_ptr<Expr> left;
+  const Token op;
+  const std::shared_ptr<Expr> right;
 };
 
 struct Grouping: Expr, public std::enable_shared_from_this<Grouping> {
- Grouping(std::shared_ptr<Expr> expression)
-  : expression{std::move(expression)};
- {}
+  Grouping(std::shared_ptr<Expr> expression)
+    : expression{std::move(expression)}
+  {}
 
- std::any accept(ExprVisitor& visitor)override {
-  return visitor.visitGroupingExpr(shared_from_this());
- }
+  std::any accept(ExprVisitor& visitor) override {
+    return visitor.visitGroupingExpr(shared_from_this());
+  }
 
- const std::shared_ptr<Expr> expression;
+  const std::shared_ptr<Expr> expression;
 };
 
 struct Literal: Expr, public std::enable_shared_from_this<Literal> {
- Literal(std::any value)
-  : value{std::move(value)};
- {}
+  Literal(std::any value)
+    : value{std::move(value)}
+  {}
 
- std::any accept(ExprVisitor& visitor)override {
-  return visitor.visitLiteralExpr(shared_from_this());
- }
+  std::any accept(ExprVisitor& visitor) override {
+    return visitor.visitLiteralExpr(shared_from_this());
+  }
 
- const std::any value;
+  const std::any value;
 };
 
 struct Unary: Expr, public std::enable_shared_from_this<Unary> {
- Unary(Token op, std::shared_ptr<Expr> right)
-  : op{std::move(op)};, right{std::move(right)}
- {}
+  Unary(Token op, std::shared_ptr<Expr> right)
+    : op{std::move(op)}, right{std::move(right)}
+  {}
 
- std::any accept(ExprVisitor& visitor)override {
-  return visitor.visitUnaryExpr(shared_from_this());
- }
+  std::any accept(ExprVisitor& visitor) override {
+    return visitor.visitUnaryExpr(shared_from_this());
+  }
 
- const Token op;
- const std::shared_ptr<Expr> right;
+  const Token op;
+  const std::shared_ptr<Expr> right;
 };
 

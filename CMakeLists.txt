@@ -13,5 +13,5 @@ add_executable(Jlox main.cpp
 )
 
 
-add_executable(Tool GenerateAst.cpp
-        AstPrinterDriver.cpp)
+add_executable(Tool GenerateAst.cpp)
+add_executable(Printer AstPrinterDriver.cpp)
