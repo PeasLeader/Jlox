@@ -5,6 +5,8 @@
 #ifndef JLOX_TOKENTYPE_H
 #define JLOX_TOKENTYPE_H
 
+#include <string>
+
 enum TokenType
 {
     // Single-character tokens.

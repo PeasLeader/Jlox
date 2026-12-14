@@ -5,7 +5,10 @@
 #include "Token.h"
 #include <fstream>
 #include <string_view>
+
+#include "AstPrinter.h"
 #include "Error.h"
+#include "Parser.h"
 
 std::string readFile(std::string_view path)
 {
@@ -36,11 +39,14 @@ void run(std::string_view source)
 {
     Scanner scanner {source};
     std::vector<Token> tokens = scanner.scanTokens();
+    Parser parser {tokens};
+    std::shared_ptr<Expr> expression = parser.parse();
 
     // For now, just print the tokens.
-    for (const Token& token : tokens) {
-        std::cout << token.toString() << "\n";
-    }
+    if (hadError) return;
+
+    std::cout << AstPrinter{}.print(expression) << std::endl;
+
 }
 
 void runFile(std::string_view path)

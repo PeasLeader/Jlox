@@ -10,6 +10,7 @@ add_executable(Jlox main.cpp
         Error.h
         Expr.h
         AstPrinter.h
+        Parser.h
 )
 
 
